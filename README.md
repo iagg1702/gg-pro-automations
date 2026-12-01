@@ -32,6 +32,25 @@ python -c "import segno,urllib.parse; u='https://wa.me/18494493289?text='+urllib
 
 Después, agrega `viewBox="0 0 W H"` a la etiqueta `<svg>` (W y H = los valores de `width`/`height`) para que escale bien.
 
-## Publicar
+## Publicación actual
 
-Sube el contenido de esta carpeta tal cual a la raíz del sitio (Hostinger → Administrador de archivos → `public_html`, o arrastra la carpeta a Netlify Drop / GitHub Pages). No requiere servidor ni base de datos.
+- **Sitio:** https://open-ivory-dragonfly-48.hostingersite.com (subdominio temporal de Hostinger; conecta tu dominio propio desde hPanel cuando lo tengas).
+- **Repositorio:** https://github.com/iagg1702/gg-pro-automations
+  - `main`: todo el proyecto.
+  - `site`: solo el contenido de `landing/` (lo que va en `public_html`).
+
+## Actualizar el sitio
+
+1. Haz commit de tus cambios en `main` y genera la rama `site` desde `landing/`:
+
+```powershell
+git push origin main
+git subtree split --prefix landing -b site
+git push origin site --force
+```
+
+2. Sube el contenido a `public_html`. Tienes dos formas:
+   - **Recomendada (una sola vez):** en hPanel → Sitios web → Administrar → Avanzado → Git, conecta GitHub y elige el repo `gg-pro-automations`, rama `site`. Desde ahí cada push se publica solo.
+   - **Manual:** comprime los archivos de `landing/` y súbelos con el Administrador de archivos de Hostinger a `public_html`, reemplazando los anteriores.
+
+No requiere servidor ni base de datos.
