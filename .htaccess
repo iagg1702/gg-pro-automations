@@ -1,0 +1,4 @@
+# No exponer metadatos del repositorio en el servidor
+RedirectMatch 404 /\.git
+Options -Indexes
+DirectoryIndex index.html
