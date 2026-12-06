@@ -2,7 +2,7 @@
   "use strict";
 
   // Número del bot demo / contacto (formato wa.me: solo dígitos, con código de país).
-  var WHATSAPP_NUMBER = "18494493289";
+  var WHATSAPP_NUMBER = "18495883289";
 
   var translations = {
     es: {
